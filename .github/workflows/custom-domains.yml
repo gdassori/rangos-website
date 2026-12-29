@@ -1,0 +1,47 @@
+name: Rang OS custom domains
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'scripts/ensure_custom_domains.py'
+      - 'scripts/test_custom_domains.py'
+      - '.github/workflows/custom-domains.yml'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'scripts/ensure_custom_domains.py'
+      - 'scripts/test_custom_domains.py'
+      - '.github/workflows/custom-domains.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_custom_domains.py
+
+  configure:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: rangos-pages-domains
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Attach custom domains and add missing DNS records
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 scripts/ensure_custom_domains.py
