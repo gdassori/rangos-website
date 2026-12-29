@@ -1,0 +1,73 @@
+name: Live website QA
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - '.github/workflows/live-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [rangos.org, www.rangos.org]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - name: Verify public HTTPS and responsive behavior
+        env:
+          SITE_HOST: ${{ matrix.host }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from urllib.request import urlopen
+          from playwright.sync_api import sync_playwright
+
+          sys.path.insert(0, "scripts")
+          from check_browser import check
+
+          hosts = {"rangos.org", "www.rangos.org"}
+          host = os.environ["SITE_HOST"]
+          assert host in hosts
+          url = f"https://{host}/"
+          with urlopen(url, timeout=30) as response:
+              final = urlsplit(response.geturl())
+              assert final.scheme == "https" and final.hostname in hosts, final
+              assert response.status == 200, response.status
+              assert b"Your shell." in response.read(), "Unexpected homepage"
+              print(f"PASS HTTPS: {url} -> {response.geturl()} ({response.status})")
+          folder = Path("live-screenshots")
+          folder.mkdir(exist_ok=True)
+          with sync_playwright() as playwright:
+              for name, engine, profiles in (
+                  ("chromium", playwright.chromium, [(320, 800), (1440, 900)]),
+                  ("webkit", playwright.webkit, [(390, 844)]),
+              ):
+                  browser = engine.launch()
+                  try:
+                      check(browser, url, name, profiles, folder)
+                  finally:
+                      browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-screenshots-${{ matrix.host }}
+          path: live-screenshots
+          if-no-files-found: ignore
