@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rang OS is an open-source, agent-first Linux distribution built on Alpine Linux. Keep your shell, choose your agent, and build task-oriented interfaces.">
+  <meta name="theme-color" content="#15171c">
+  <meta property="og:title" content="Rang OS — Agent-first Linux">
+  <meta property="og:description" content="Your shell. Your agent. Your OS. A small, open-source Linux distribution built on Alpine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rangos.org/">
+  <meta property="og:image" content="https://rangos.org/assets/launcher.png">
+  <link rel="canonical" href="https://rangos.org/">
+  <link rel="icon" href="/assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Rang OS — Agent-first Linux</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="Rang OS home"><img src="/assets/logo.png" width="880" height="234" alt="Rang OS"></a>
+      <nav aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#desktop">Desktop</a>
+        <a href="https://rang-os.readthedocs.io/en/latest/">Docs <span aria-hidden="true">↗</span></a>
+        <a class="nav-github" href="https://github.com/gdassori/rangos">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="status"><span></span> Betta · in development</p>
+        <h1 id="hero-title">Your shell.<br>Your agent.<br><em>Your OS.</em></h1>
+        <p class="intro">A small, agent-first Linux distribution built on Alpine. Keep the power of the command line, choose your own agent, and give everyday tools a human interface.</p>
+        <div class="actions">
+          <a class="button primary" href="https://rang-os.readthedocs.io/en/latest/getting-started.html">Get started <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://github.com/gdassori/rangos">View source <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="note">Open source · Apache-2.0 · Pre-release</p>
+      </div>
+      <figure class="hero-media">
+        <div class="screen">
+          <img src="/assets/launcher.png" width="1280" height="800" alt="Rang OS Wayland desktop showing the launcher searching installed commands and packages" fetchpriority="high">
+        </div>
+        <figcaption><span class="live-dot"></span> Rang OS in a VM <a href="https://gdassori.github.io/rangos/runs/52422695881/">CI capture ↗</a></figcaption>
+      </figure>
+    </section>
+    <section class="evidence" aria-label="Measured build characteristics">
+      <div class="wrap evidence-inner">
+        <div><strong>28.4 <small>MiB</small></strong><span>Core live ISO</span></div>
+        <div><strong>2.5 <small>s</small></strong><span>Boot to OS-ready in QEMU</span></div>
+        <div><strong>Alpine</strong><span>Linux foundation</span></div>
+        <div class="evidence-source"><a href="https://gdassori.github.io/rangos/runs/52422695881/">See build evidence ↗</a><span>CI run · Dec 29, 2026</span></div>
+      </div>
+    </section>
+    <section class="section wrap" id="architecture">
+      <div class="section-heading">
+        <div><p class="eyebrow">Architecture</p><h2>Three commands.<br>One coherent system.</h2></div>
+        <p>A conventional Linux installation, not a chat interface pretending to be an operating system. A shell remains a shell, an agent remains a program.</p>
+      </div>
+      <div class="tools">
+        <article class="tool"><div class="command"><span>$</span> rang</div><h3>Manage your system</h3><p>Launch programs, configure agents, inspect system state, and manage an ordinary Linux session.</p><a href="https://rang-os.readthedocs.io/en/latest/reference.html">Command reference ↗</a></article>
+        <article class="tool"><div class="command"><span>$</span> ao</div><h3>Install what you need</h3><p>Use Alpine packages, Debian boxes, developer toolchains, or an isolated package sandbox.</p><a href="https://rang-os.readthedocs.io/en/latest/">Documentation ↗</a></article>
+        <article class="tool"><div class="command"><span>$</span> vw</div><h3>Turn commands into views</h3><p>Render task-oriented declarative views over CLI tools, in a terminal or through the Wayland-oriented desktop.</p><a href="https://rang-os.readthedocs.io/en/latest/views.html">Explore views ↗</a></article>
+      </div>
+    </section>
+    <section class="section desktop wrap" id="desktop">
+      <div class="section-heading">
+        <div><p class="eyebrow">Desktop &amp; views</p><h2>Small tools.<br>Real interfaces.</h2></div>
+        <p>From the launcher to live system views, Rang OS makes the command line approachable without hiding it. These are actual captures from a booted test VM.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="/assets/services.png" width="1280" height="720" alt="Services table displayed by vw in a terminal on the Wayland desktop" loading="lazy"><figcaption>Services <span>vw run services</span></figcaption></figure>
+        <figure><img src="/assets/processes.png" width="1280" height="720" alt="Live memory chart and process table displayed by vw on the Wayland desktop" loading="lazy"><figcaption>Processes <span>vw run processes</span></figcaption></figure>
+      </div>
+      <a class="text-link" href="https://gdassori.github.io/rangos/runs/52422695881/#film">Watch the system in action ↗</a>
+    </section>
+    <section class="section wrap foundations">
+      <div class="section-heading">
+        <div><p class="eyebrow">Foundations</p><h2>Designed to stay yours.</h2></div>
+        <p>Agent-first does not mean agent-only. The operating system keeps the familiar boundaries of a Linux machine.</p>
+      </div>
+      <div class="principles">
+        <article><h3>Ordinary Linux underneath</h3><p>Korn shell, Alpine packages, an encrypted LUKS2 installation and an optional Wayland desktop.</p></article>
+        <article><h3>Bring your own agent</h3><p>Use an agent as a program, with a configurable command-line integration rather than a mandatory provider.</p></article>
+        <article><h3>Builds you can inspect</h3><p>Reproducible image builds, pinned packages, a software bill of materials and public CI reports.</p></article>
+      </div>
+    </section>
+    <section class="wrap final-section" id="try">
+      <div class="callout">
+        <div><p class="eyebrow">Early development</p><h2>Try Rang OS in a VM.</h2><p>No public release is available yet. Build the live image from source and start with a disposable x86-64 UEFI virtual machine. Installation erases the selected disk.</p></div>
+        <div class="get-started"><pre><code><span>$</span> TEST_IMAGE=0 ./build.sh all</code></pre><a class="button primary" href="https://rang-os.readthedocs.io/en/latest/getting-started.html">Read the getting started guide →</a><a class="text-link" href="https://github.com/gdassori/rangos/releases">Check releases ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <div><a class="brand" href="/" aria-label="Rang OS home"><img src="/assets/logo.png" width="880" height="234" alt="Rang OS"></a><p>Free and open-source software.</p></div>
+    <nav aria-label="Footer navigation"><a href="https://github.com/gdassori/rangos">Source</a><a href="https://rang-os.readthedocs.io/en/latest/">Documentation</a><a href="https://gdassori.github.io/rangos/">CI reports</a><a href="https://github.com/gdassori/rangos/blob/main/TRADEMARK.md">Brand policy</a></nav>
+  </footer>
+</body>
+</html>
