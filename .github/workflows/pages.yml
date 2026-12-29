@@ -1,0 +1,61 @@
+name: Website CI and deploy
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      initialize_project:
+        description: Create the Direct Upload Pages project if it does not exist
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check static site
+        run: python3 scripts/check.py
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.51.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Test desktop and mobile layouts
+        run: .venv/bin/python scripts/browser_check.py
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: rangos-pages-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pinned Wrangler
+        run: npm install --no-save --no-package-lock wrangler@4.136.3
+      - name: Verify or initialize Pages project
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          INITIALIZE_PROJECT: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize_project }}
+        run: python3 scripts/ensure_pages_project.py
+      - name: Publish production website
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CI: "true"
+        run: ./node_modules/.bin/wrangler pages deploy public --project-name=rangos-website --branch=master

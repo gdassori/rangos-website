@@ -8,16 +8,24 @@ Official static landing page for [Rang OS](https://github.com/gdassori/rangos), 
 python3 -m http.server 8000 --directory public
 ```
 
-## Cloudflare Pages
+## Cloudflare Pages (GitHub Actions)
 
-Import this GitHub repository using Cloudflare Pages Git integration.
+The website is deployed through `.github/workflows/pages.yml`, using Direct Upload
+to a Pages project called `rangos-website` (production branch: `master`).
 
-- Production branch: `master`
-- Framework: None
-- Build command: `exit 0`
-- Build output directory: `public`
+1. Create a Cloudflare custom API token with **Account > Cloudflare Pages > Edit**,
+   restricted to the account that owns the domain.
+2. Add GitHub Actions repository secrets named `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID`. Never put credentials in Git, issues, or logs.
+3. In GitHub Actions, manually run **Website CI and deploy** on `master`, enabling
+   `initialize_project` for the first deployment to create the Direct Upload project
+   if it does not exist. Subsequent pushes to `master` deploy automatically.
+4. In Cloudflare Pages, attach `rangos.org` as a custom domain in the same account.
+   Check that DNS and HTTPS become active.
 
-After the first successful deployment, attach `rangos.org` as a custom domain in the same Cloudflare account that manages the domain. The website does not need a runtime, package manager, environment variables, or secrets.
+Pull requests run static validation and desktop/mobile Chromium tests without
+Cloudflare credentials. Production deploys run only after validation on
+`master`. No DNS-edit or global API key is needed for the deployment workflow.
 
 ## Content provenance
 
