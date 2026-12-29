@@ -72,7 +72,11 @@ def check(browser, base, engine, profiles, folder):
             page.evaluate("window.scrollTo(0, 0)")
             if folder:
                 page.screenshot(path=str(folder / f"{engine}-{width}x{height}.png"), full_page=True)
-            print(f"PASS {engine} {width}x{height}: layout, touch targets, keyboard, assets, navigation")
+            with page.expect_navigation() as image_navigation:
+                page.get_by_role("link", name="Open full-size launcher screenshot").click()
+            full_image = image_navigation.value
+            assert full_image and full_image.ok and page.url.endswith("/assets/launcher.png")
+            print(f"PASS {engine} {width}x{height}: layout, touch targets, keyboard, assets, navigation, image zoom")
         finally:
             context.close()
 
